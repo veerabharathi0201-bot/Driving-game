@@ -29,3 +29,12 @@ results*.xml
 /DotnetTests/bin/
 /DotnetTests/obj/
 /DotnetTests/TestResults/
+
+# Rebuilt from code by ProjectSetup / SceneBuilder on every CI build
+/Assets/Generated/
+/Assets/Generated.meta
+/Assets/Settings/
+/Assets/Settings.meta
+/Assets/Scenes/TestGround.unity
+/Assets/Scenes/TestGround.unity.meta
+/build/

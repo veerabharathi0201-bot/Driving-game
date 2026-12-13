@@ -28,17 +28,20 @@ She works only from her Android phone. So:
 ```
 Assets/
   Scripts/                  DrivingTrainer.asmdef (runtime)
+    Core/         AppBootstrap.cs (30 fps, landscape), FpsOverlay.cs, OrbitCamera.cs (Phase 1 demo)
     Vehicle/      Drivetrain.cs (pure C#, no UnityEngine), CarController.cs, Gearbox.cs
     Input/        DriverInput.cs (merges touch + keyboard), TouchPedal.cs, TouchSteeringWheel.cs, GearLeverUI.cs
     Cockpit/      Dashboard.cs, MirrorCamera.cs, CockpitCamera.cs
     Feel/         CarFeel.cs (camera shake, judder, haptics), EngineAudio.cs
     Instructor/   Instructor.cs, Penalties.cs
-    Editor/       SceneBuilder.cs (menu: Driving > Build Test Scene), needs its own Editor-only asmdef
+    Editor/       DrivingTrainer.Editor.asmdef (Editor only), ProjectSetup.cs (all settings from code),
+                  SceneBuilder.cs (menu: Driving > Build Test Scene), BuildScript.cs (CI entry point)
   Tests/
     EditMode/     DrivetrainTests.cs, DrivingTrainer.Tests.EditMode.asmdef
   Scenes/         TestGround.unity
 DotnetTests/      DotnetTests.csproj: runs the pure C# tests without Unity (outside Assets, Unity ignores it)
-.github/workflows/  CI: tests + Android APK build + GitHub Release
+.github/workflows/build.yml  CI: .NET tests, Unity EditMode tests, APK build + GitHub Release
+docs/SETUP.md     Veera's phone-friendly steps: licence, secrets, run build, install APK
 ```
 Keep the drivetrain maths in plain C# (`Drivetrain.cs`) so it can be unit-tested without the editor.
 
@@ -89,6 +92,10 @@ Gate: on the phone, a learner can start, move off without stalling after a few t
 **Phase 4 – Town.** Small Tamil Nadu town with Splines roads: colony, market, main road with signals and a roundabout. Speed breakers, potholes. Three working mirrors with low-res render textures.
 **Phase 5 – Indian traffic.** Two-wheelers, autos, buses, cars, pedestrians, cows and dogs, each with aggression/lane-discipline/honk values. Only the player car has full physics; traffic follows splines within ~150 m.
 **Phase 6 – Lessons and mock RTO test,** night and rain, learner's licence quiz, performance pass (URP, baked lighting, LODs, ASTC, Low/Medium/High presets), Play Store internal testing.
+
+## Versions
+Unity 6000.3.28f1 (Unity 6.3 LTS; GameCI image `unityci/editor:ubuntu-6000.3.28f1-android-3`). URP 17.3.0, Input System 1.20.1, Splines 2.7.2, Test Framework 1.6.0, uGUI 2.0.0.
+Active input handling = Both. Project settings are applied by `ProjectSetup.Apply()`; generated assets (URP asset, scene, materials) are rebuilt in CI.
 
 ## Android build settings
 Package name `com.veera.drivingtrainer`, IL2CPP, ARM64, minimum API 26, target API 36, landscape only, target 30 fps (`Application.targetFrameRate = 30`). Test on Veera's phone and one cheaper phone; Unity does not support Android emulators.
