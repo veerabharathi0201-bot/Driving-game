@@ -1,0 +1,31 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
+*.apk
+*.aab
+*.keystore
+*.ulf
+results*.xml
+.vs/
+.vscode/
+.idea/
+
+# Keep the .NET test project file (the *.csproj rule above is for Unity's generated ones)
+!/DotnetTests/DotnetTests.csproj
+/DotnetTests/bin/
+/DotnetTests/obj/
+/DotnetTests/TestResults/
