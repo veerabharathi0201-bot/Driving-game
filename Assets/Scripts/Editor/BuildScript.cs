@@ -21,6 +21,30 @@ namespace DrivingTrainer.EditorTools
     {
         const string DefaultOutput = "Builds/Android/DrivingTrainer.apk";
 
+        /// <summary>
+        /// CI pass 1: switch to Android and apply project settings, then quit without building.
+        /// Changing "Active Input Handling" only takes effect after the editor restarts; building
+        /// in the same session gives "script class layout is incompatible between the editor and
+        /// the player". So CI runs this first, then BuildAndroid in a fresh editor.
+        /// </summary>
+        public static void PrepareProject()
+        {
+            try
+            {
+                if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
+                    EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+                ProjectSetup.Apply();
+                AssetDatabase.SaveAssets();
+                Debug.Log("[BuildScript] Project prepared; run BuildAndroid in a new editor session.");
+                if (Application.isBatchMode) EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                Fail(e.Message);
+            }
+        }
+
         [MenuItem("Driving/Build Android APK")]
         public static void BuildAndroid()
         {

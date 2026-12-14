@@ -109,7 +109,23 @@ jobs:
           path: Library
           key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: Library-Android-
-      - uses: game-ci/unity-builder@v4
+      # Pass 1: apply project settings (incl. Active Input Handling = Both) and quit.
+      # Unity only picks up a changed input-handling setting after a restart, so the
+      # real build runs in a second, fresh editor (pass 2).
+      - name: Prepare project settings
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          buildName: DrivingTrainer
+          buildMethod: DrivingTrainer.EditorTools.BuildScript.PrepareProject
+          versioning: None
+      # Pass 2: build the APK. allowDirtyBuild because pass 1 wrote settings files.
+      - name: Build APK
+        uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -121,6 +137,7 @@ jobs:
           androidExportType: androidPackage
           androidTargetSdkVersion: AndroidApiLevel36
           versioning: Semantic
+          allowDirtyBuild: true
       - name: List build output
         run: ls -la build/Android
       - name: Publish Release with the APK
