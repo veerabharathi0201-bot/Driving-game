@@ -14,7 +14,11 @@
 
   <ItemGroup>
     <Compile Include="../Assets/Scripts/Vehicle/Drivetrain.cs" />
+    <Compile Include="../Assets/Scripts/Vehicle/IndicatorLogic.cs" />
+    <Compile Include="../Assets/Scripts/Input/GearGate.cs" />
+    <Compile Include="../Assets/Scripts/Input/PedalRamp.cs" />
     <Compile Include="../Assets/Tests/EditMode/DrivetrainTests.cs" />
+    <Compile Include="../Assets/Tests/EditMode/ControlsTests.cs" />
   </ItemGroup>
 
   <ItemGroup>

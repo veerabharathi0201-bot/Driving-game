@@ -29,10 +29,12 @@ She works only from her Android phone. So:
 Assets/
   Scripts/                  DrivingTrainer.asmdef (runtime)
     Core/         AppBootstrap.cs (30 fps, landscape), FpsOverlay.cs, OrbitCamera.cs (Phase 1 demo)
-    Vehicle/      Drivetrain.cs (pure C#, no UnityEngine), CarController.cs, Gearbox.cs
-    Input/        DriverInput.cs (merges touch + keyboard), TouchPedal.cs, TouchSteeringWheel.cs, GearLeverUI.cs
-    Cockpit/      Dashboard.cs, MirrorCamera.cs, CockpitCamera.cs
-    Feel/         CarFeel.cs (camera shake, judder, haptics), EngineAudio.cs
+    Vehicle/      Drivetrain.cs, IndicatorLogic.cs (pure C#), CarController.cs (bicycle model)
+    Input/        namespace DrivingTrainer.Controls (not .Input: it would hide UnityEngine.Input)
+                  DriverInput.cs (merges touch + keyboard), TouchPedal.cs, TouchSteeringWheel.cs, GearLeverUI.cs,
+                  GearGate.cs + PedalRamp.cs (pure C#)
+    Cockpit/      namespace DrivingTrainer.Hud: CockpitUI.cs (builds the touch screen at run time), UiKit.cs, TapButton.cs
+    Feel/         CarFeel.cs (body pitch/roll, judder, shake), Haptics.cs (Android Vibrator), EngineAudio.cs (all sounds made in code)
     Instructor/   Instructor.cs, Penalties.cs
     Editor/       DrivingTrainer.Editor.asmdef (Editor only), ProjectSetup.cs (all settings from code),
                   SceneBuilder.cs (menu: Driving > Build Test Scene), BuildScript.cs (CI entry point)
@@ -61,6 +63,7 @@ Units SI. Run in FixedUpdate with 8 to 16 substeps (physics is stiff at the clut
 - Rules: gear change needs clutch ≥ 0.85 while the engine runs, otherwise grind sound, haptic and a penalty. Reverse only when stopped. Engine start needs clutch pressed or neutral.
 
 Phase 2 uses this model to drive Unity WheelColliders (motorTorque on the front wheels, brakeTorque on all, handbrake on the rear) or a simple kinematic bicycle model first, whichever gives stable results sooner. Ask Veera before switching.
+Status: Phase 2 uses the kinematic bicycle model (CarController), as in the browser demo. Steering ratio 15 (450° → 30° wheels), grip limit 8.3 m/s². Pulling the lever to neutral needs no clutch.
 
 ## Tests the drivetrain must pass (EditMode) — all passing
 1. Start in neutral with clutch released → engine runs, idles 750 to 850 rpm.

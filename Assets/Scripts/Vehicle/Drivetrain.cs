@@ -149,7 +149,8 @@ namespace DrivingTrainer.Vehicle
             if (target < Reverse || target > TopGear) return ShiftResult.Invalid;
             if (target == Gear) return ShiftResult.Ok;
 
-            if (EngineOn && ClutchPedal < Settings.ClutchPressedForShift)
+            // Pulling the lever out to neutral works without the clutch, as in a real car.
+            if (target != Neutral && EngineOn && ClutchPedal < Settings.ClutchPressedForShift)
             {
                 GearGrind?.Invoke(target);
                 return ShiftResult.Grind;
