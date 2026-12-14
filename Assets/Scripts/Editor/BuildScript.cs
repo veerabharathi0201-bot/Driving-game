@@ -63,7 +63,7 @@ namespace DrivingTrainer.EditorTools
                     PlayerSettings.Android.bundleVersionCode = code;
 
                 EditorUserBuildSettings.buildAppBundle = false; // APK, for installing straight on the phone
-                PlayerSettings.Android.useCustomKeystore = false; // debug-signed until we add a release keystore
+                ApplySigning();
 
                 string output = GetArg("-customBuildPath");
                 if (string.IsNullOrEmpty(output)) output = DefaultOutput;
@@ -92,6 +92,32 @@ namespace DrivingTrainer.EditorTools
                 Debug.LogException(e);
                 Fail(e.Message);
             }
+        }
+
+        /// <summary>
+        /// Sign with the project's release key when GameCI passes it (from the ANDROID_KEYSTORE_* /
+        /// ANDROID_KEYALIAS_* secrets; GameCI writes the keystore file into the project folder).
+        /// Without it (a local editor build) the APK is debug-signed.
+        /// </summary>
+        static void ApplySigning()
+        {
+            string name = GetArg("-androidKeystoreName");
+            if (string.IsNullOrEmpty(name))
+            {
+                PlayerSettings.Android.useCustomKeystore = false;
+                Debug.LogWarning("[BuildScript] No release keystore given: debug-signed APK (will not install over a release build).");
+                return;
+            }
+
+            string path = Path.GetFullPath(name);
+            if (!File.Exists(path)) throw new Exception("Release keystore file not found: " + path);
+
+            PlayerSettings.Android.useCustomKeystore = true;
+            PlayerSettings.Android.keystoreName = path;
+            PlayerSettings.Android.keystorePass = GetArg("-androidKeystorePass");
+            PlayerSettings.Android.keyaliasName = GetArg("-androidKeyaliasName");
+            PlayerSettings.Android.keyaliasPass = GetArg("-androidKeyaliasPass");
+            Debug.Log($"[BuildScript] Signing with release keystore {Path.GetFileName(path)}, alias {PlayerSettings.Android.keyaliasName}.");
         }
 
         static void Fail(string message)

@@ -102,4 +102,4 @@ Active input handling = Both. Project settings are applied by `ProjectSetup.Appl
 
 ## Android build settings
 Package name `com.veera.drivingtrainer`, IL2CPP, ARM64, minimum API 26, target API 36, landscape only, target 30 fps (`Application.targetFrameRate = 30`). Test on Veera's phone and one cheaper phone; Unity does not support Android emulators.
-For sideloading, allow "Install unknown apps" for the phone's browser. Sign CI builds with a keystore stored as GitHub secrets (needed so updates install over the previous version).
+For sideloading, allow "Install unknown apps" for the phone's browser. CI builds are signed with the release keystore (PKCS12, alias `drivingtrainer`, valid to 2056) from the secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS, ANDROID_KEYALIAS_NAME, ANDROID_KEYALIAS_PASS (BuildScript.ApplySigning), so updates install over the previous version. Builds 1-7 were debug-signed. The only readable copy of the key is on the owner's laptop (Documents\DrivingTrainer-signing); never commit it.

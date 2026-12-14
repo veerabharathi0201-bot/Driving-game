@@ -138,6 +138,12 @@ jobs:
           androidTargetSdkVersion: AndroidApiLevel36
           versioning: Semantic
           allowDirtyBuild: true
+          # Fixed release key, so each new APK installs as an update (no uninstall).
+          androidKeystoreName: user.keystore
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
       - name: List build output
         run: ls -la build/Android
       - name: Publish Release with the APK
@@ -152,5 +158,5 @@ jobs:
 
             **Install on your phone:** tap the `.apk` file below, then open it.
             If Android asks, allow "Install unknown apps" for your browser.
-            Builds are debug-signed for now: if an update will not install,
-            uninstall the old Driving Trainer first.
+            Signed with the project's release key: installs over the previous build.
+            (Builds 1-7 were debug-signed; if one of those is installed, uninstall it once.)
