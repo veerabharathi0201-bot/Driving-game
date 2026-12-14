@@ -67,7 +67,7 @@ jobs:
           path: Library
           key: Library-Test-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: Library-Test-
-      - uses: game-ci/unity-test-runner@v4
+      - uses: game-ci/unity-test-runner@v4.3.2   # v4.4.0 rejects Personal .ulf licences (game-ci/unity-test-runner#336)
         id: tests
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
